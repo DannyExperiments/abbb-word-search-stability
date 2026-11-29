@@ -1,0 +1,3 @@
+Tectonic 0.17 with preexisting TeX resources; two byte-identical builds.
+3 pages. No overfull boxes or unresolved references.
+PDF SHA-256: 35ed169087b7709f40dfce9b64871b4cc2fc3c8f32f879b4f25550fe2dfe300b

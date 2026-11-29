@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version record when referring to this result."
+title: "Sharp letter-distribution stability for ABBB word searches over arbitrary alphabets"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+doi: "10.5281/zenodo.24641551"
+repository-code: "https://github.com/DannyExperiments/abbb-word-search-stability"
+keywords:
+  - word search constants
+  - periodic grids
+  - total variation stability
+  - extremal combinatorics
+  - finite certificates
+  - random recoloring
+date-released: 2026-11-29

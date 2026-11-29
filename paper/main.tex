@@ -1,0 +1,81 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,top=.85in,bottom=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\AB}{\mathrm{ABBB}}
+\newcommand{\TV}{\operatorname{TV}}
+\title[Sharp stability for ABBB]{Sharp letter-distribution stability for ABBB word searches over arbitrary alphabets}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+For a finite rectangular torus colored with letters from any alphabet, let $c$ be the number of directed occurrences of ABBB per cell. The total variation distance of the letter histogram from the extremal proportions $(1/5,4/5)$ is at most $(14/5)(1-5c/8)$. This extends Ferudun's sharp binary stability constant to arbitrary alphabets. Random binary recoloring and a count of unsuccessful rays bound the fraction of foreign cells by $(30/11)(1-5c/8)$. A separate integer window certificate also suffices for the sharp total variation bound. The ratio approaches $14/5$ on grids that use a third letter and have deficit tending to zero.
+\end{abstract}
+\maketitle
+\section{The stability question}
+On $\mathbb Z/H\mathbb Z\times\mathbb Z/W\mathbb Z$ with $H,W\ge1$, each start cell $x$ and direction $d\in\{-1,0,1\}^2\setminus\{(0,0)\}$ determine an indexed ray $(x,x+d,x+2d,x+3d)$. Count occurrences of $\AB$ by these pairs, including coincident traces when a side is short. Write $c$ for the count divided by $HW$. Halberstam and Schildkraut study extremal word searches \cite{hs}. Ferudun proves the optimal ABBB density $8/5$, the sharp binary coefficient $14/5$ and an all-alphabet upper coefficient $9002/15$ \cite[Theorem~1.4 and Corollary~1.5(c)]{fer}. Write $h$ for the histogram and $h_*$ for the probability law giving $1/5$ to A and $4/5$ to B.
+\begin{theorem}
+For every such torus and alphabet, with $\delta=1-5c/8$,
+\[
+ \TV(h,h_*)\le\tfrac{14}{5}\delta .
+\]
+The coefficient is optimal, also as a supremum among grids having strictly positive foreign density and positive deficit tending to zero.
+\end{theorem}
+Let $a,b,f$ be the fractions of A, B and all other letters. Since deficient mass equals total variation and the only reference masses occur at A and B,
+\[
+ \TV(h,h_*)=\max\{1/5-a,\ 4/5-b,\ f\}.
+\]
+Indeed the first two deficits sum to $f\ge0$. We have $c\le8a$, so $1/5-a\le\delta/5$. Replace every foreign letter by A. All old occurrences survive and the new A fraction is $1-b$. Ferudun's binary density inequality $7c'+4a'\le12$ gives $7c+4(1-b)\le12$, or $4/5-b\le(14/5)\delta$. Adding the two single-letter deficits already yields $f\le3\delta$ from the previous results. Matching $14/5$ requires control of foreign starts.
+
+\section{Random binary recoloring}
+Repeat the original cell pattern four times along each coordinate to form a larger torus. Each original ray has sixteen lifts and every normalized count is preserved. The four sites on each lifted ray are distinct. Recolor each foreign cell on the lifted torus independently to A with probability $3/5$, otherwise B. Every original occurrence survives. Let $M=8a-c$ be the density of unsuccessful original A-start rays.
+
+A ray from a foreign cell is free if the next three cells contain no original A. Its success probability is at least $(3/5)(2/5)^3=24/625>1/28$. For every other foreign start $x$ and direction $d$, let $x+jd$ be the first A ahead, $1\le j\le3$. Charge the failed A-ray $(x+jd,-d)$. It failed because its next three sites include $x$. At most one charge arrives per displacement $j$, so every failure receives at most three. If three arrive, each of the three positions after that A is foreign. This failed A-ray is then repaired with probability $(2/5)^3=8/125>1/28$.
+
+Let $U,T$ denote the densities of free rays and triply charged failures. There are at most $2M+T$ charges, giving $U+T\ge8f-2M$. Initial successes, free rays and triply charged failures are disjoint as indexed starts. Independence within each lifted ray and linearity of expectation suffice. Consequently
+\[
+ \mathbb E c'\ge c+\frac{8f-2M}{28},\qquad \mathbb E a'=a+3f/5 .
+\]
+Apply the binary inequality to each outcome and take expectations. Substitution of $M=8a-c$ yields
+\[
+ \tfrac{15}{2}c+\tfrac{22}{5}f\le12,\qquad
+ f\le\tfrac{30}{11}\delta .
+\]
+Thus $\delta\ge0$, and $30/11<14/5$. The total variation claim follows for every arrangement of foreign letters.
+
+\section{An independent finite certificate}
+Here we prove directly $c+(4/7)f\le8/5$, which also implies the required bound on $f$. Slide a $4\times4$ window on the periodic lift over every origin. Give each whole directed row or column weight $1/4$, and each whole directed long diagonal weight one. Each indexed directed ray is counted with total weight one over its possible placements, retaining offset multiplicities even on thin tori. The average window score is therefore $c$.
+
+Make a binary mask $W$ by coloring all non-B cells black (read as A). Let $O(W)$ be four times its weighted word score, and $J(W)$ the number of black corners starting no binary word in the window. Credit the original window $1/7$ for every foreign corner. A silent foreign corner uses its allowance in $J(W)/7$. Any other foreign corner starts a newly created binary word with weight at least $1/4$, enough to cover its credit. Different corners charge distinct arrows. Thus the original credited score is at most $O(W)/4+J(W)/7$. Its average over all window origins is $c+(4/7)f$.
+
+Encode cell $(i,j)$ by bit $4i+j$ for $0\le i,j<4$. Define $E_M(W)=1$ if mask $M$ is contained in $W$ and zero otherwise. Define $T_M(W)=\sum_{g\in D_4}E_{gM}(W)$ with repeated transforms retained. The certificate lists 49 triples $(M,N,k)$ and denominator $D=256$. For each pair, the shapes are congruent by square symmetry and translation. The mean of $T_M-T_N$ is zero: pairing the eight transformed terms by a group permutation leaves a translation, which permutes torus origins. The torus itself need not admit rotations.
+The following integer inequality holds for each of the 65,536 masks:
+\[
+ D(35O(W)+20J(W))+\sum_{(M,N,k)}k(T_M(W)-T_N(W))\le224D .
+\]
+It is checked by enumerating all masks using the accompanying explicit coefficient table. The independent checker collects transformed coefficients as a function $q$ on masks, then evaluates $W\mapsto\sum_{A\subseteq W}q(A)$ by adding the contribution with each bit absent to the corresponding mask with that bit present, once per bit. It evaluates $O,J$ directly from the 20 directed arrows. Ten masks attain equality. Averaging the inequality and dividing by $140D$ gives the desired bound.
+
+The separate binary input can also be replayed. Ferudun's table $G$ on top $3\times4$ submasks (omitted entries zero) defines $d(W)=G(\mathrm{top}\,W)-G(\mathrm{bottom}\,W)$. Direct enumeration gives
+\[
+ 70 O(W)+10 |W|+d(W)+d(W^{\mathrm T})\le480,
+\]
+with 206 equality masks. The two potential differences cancel by vertical and horizontal shifts, respectively. Averaging and dividing by 280 gives $c'+4a'/7\le12/7$.
+
+\section{Sharpness with a third letter}
+Ferudun's $4\times4$ tile has rows $\mathrm{AABA},\mathrm{BBAB},\mathrm{ABBB},\mathrm{ABBB}$. Its six A cells and 24 directed occurrences give $c=3/2$, $\delta=1/16$ and $\TV=7/40$, so equality occurs. The five-queens tile of Halberstam and Schildkraut places A at $j=2i\pmod5$ and B elsewhere. All eight rays from each A succeed, so $c=8/5$, and $h=h_*$.
+
+Use Ferudun's binary two-slab construction \cite[Lemma~5.2 and Proposition~5.3]{fer} at height 20 and width $N=20k^2$. Fill the first $20k$ columns periodically with the first tile and the rest with the second. The periods divide the respective dimensions. The exact binary histogram is the mixture with first weight $1/k$. Only start positions in at most twelve columns near the two seams can contribute a concentration discrepancy from the mixture. Their error is at most $96/N$. Change a single B into a third letter. This alters at most 32 directed occurrences, and changes total variation by at most $1/(20N)$. Hence
+\[
+ \delta=1/(16k)+O(1/N),\qquad \TV=7/(40k)+O(1/N).
+\]
+The deficits are eventually positive and the ratio tends to $14/5$.
+
+\section*{Scope and verification}
+This resolves Ferudun's sharp all-alphabet ABBB stability question. It does not determine the optimum of $f/\delta$ on its own or settle stability for other words. The proof uses prior binary results and takes its sharp tile and mixing mechanism from the sources identified above. The new components are the random foreign-ray gain and the independent foreign-corner certificate. Lean checks the summed certificate cancellation of a positive denominator and two rational density implications. The combinatorial proof and finite enumeration are separate. AI-assisted research under human direction. Internally reviewed, not peer reviewed.
+\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,3 @@
+49 translated-congruent pairs, 65536 windows each; equality counts 10 (foreign), 206 (binary).
+All 2262 ternary arrays on 12 small rectangular tori obey both multiplicity identities and the corner comparison.
+4-by-4 and 5-by-5 witnesses: 24 and 40 directed occurrences.

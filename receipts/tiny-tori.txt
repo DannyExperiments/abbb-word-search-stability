@@ -1,0 +1,3 @@
+4x4: 6 A, 24 occurrences, c=3/2
+5x5: 5 A, 40 occurrences, c=8/5
+7734 tiny rectangular three-letter grids checked, counting indexed directions separately.

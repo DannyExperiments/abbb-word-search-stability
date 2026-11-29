@@ -1,0 +1,3 @@
+'ABBB.window_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABBB.foreign_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABBB.missing_B' depends on axioms: [propext, Classical.choice, Quot.sound]
